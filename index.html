@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florería Aura | Arte Floral</title>
+    <style>
+        /* Estilos Generales */
+        :root {
+            --primario: #f8f1f1;
+            --acento: #d4a373;
+            --texto: #4a4a4a;
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--texto);
+            background-color: var(--blanco);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            background: var(--blanco);
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--acento);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--acento);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                        url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--blanco);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        /* Catálogo */
+        .container {
+            padding: 4rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--primario);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            text-align: center;
+            padding-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 1rem 0 0.5rem;
+            font-weight: 400;
+        }
+
+        .price {
+            color: var(--acento);
+            font-weight: bold;
+        }
+
+        /* Contacto */
+        .footer {
+            background: var(--primario);
+            padding: 3rem 10%;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .btn {
+            background-color: var(--acento);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Aura Florería</div>
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#catalogo">Colecciones</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Flores frescas para cada momento</h1>
+        <p>Diseños florales con un toque cinemático y natural.</p>
+    </header>
+
+    <section class="container" id="catalogo">
+        <div class="section-title">
+            <h2>Nuestra Selección</h2>
+            <p>Hechos a mano con amor y frescura diaria.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1596073410744-103750a0ce46?auto=format&fit=crop&w=500&q=80" alt="Ramo de Rosas">
+                <h3>Ramo Soft Pink</h3>
+                <p class="price">120 BS</p>
+                <a href="#" class="btn">Ordenar</a>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1523694559144-4ef08b9ad810?auto=format&fit=crop&w=500&q=80" alt="Flores Silvestres">
+                <h3>Edición Vintage</h3>
+                <p class="price">150 BS</p>
+                <a href="#" class="btn">Ordenar</a>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=500&q=80" alt="Tulipanes">
+                <h3>Tulipanes de Primavera</h3>
+                <p class="price">180 BS</p>
+                <a href="#" class="btn">Ordenar</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contacto">
+        <h3>Contactanos</h3>
+        <p>¿Necesitás algo personalizado para un evento?</p>
+        <p>📍 Santa Cruz, Bolivia | 📞 +591 70000000</p>
+        <p>© 2026 Aura Florería - Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
