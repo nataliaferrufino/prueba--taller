@@ -1,70 +1,210 @@
-/* Reset básico */
+/* --- Variables de Diseño --- */
+:root {
+    --primario: #fdfaf6;      /* Fondo suave */
+    --acento: #b8926a;        /* Tono tierra/dorado */
+    --texto: #333333;         /* Texto principal */
+    --texto-suave: #777777;   /* Subtítulos */
+    --blanco: #ffffff;
+    --fuente-serif: 'Playfair Display', serif; /* Elegante para títulos */
+    --fuente-sans: 'Inter', sans-serif;       /* Moderna para lectura */
+}
+
+/* --- Reset y General --- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Body */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #c3ec52, #0ba360);
-    color: #fff;
+    font-family: var(--fuente-sans);
+    color: var(--texto);
+    background-color: var(--blanco);
+    line-height: 1.7;
+    scroll-behavior: smooth;
+}
+
+/* --- Navegación --- */
+nav {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 8%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--acento);
+    text-transform: uppercase;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--texto);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--acento);
+}
+
+/* --- Hero Section (Cinemático) --- */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1500&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-}
-
-/* Contenedor */
-.container {
     text-align: center;
-    background-color: rgba(0, 0, 0, 0.4);
-    padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    color: var(--blanco);
+    padding: 0 20px;
 }
 
-/* Header */
-header h1 {
-    font-size: 2.5em;
-    margin-bottom: 10px;
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 300;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
 }
 
-header p {
-    font-size: 1.2em;
-    margin-bottom: 30px;
+.hero p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    opacity: 0.9;
 }
 
-/* Main */
-main p {
-    margin: 20px 0;
-    font-size: 1.2em;
+/* --- Catálogo y Grilla --- */
+.container {
+    padding: 6rem 10%;
 }
 
-.icon {
-    width: 80px;
-    margin-bottom: 20px;
+.section-title {
+    text-align: center;
+    margin-bottom: 4rem;
 }
 
-button {
-    padding: 12px 25px;
-    font-size: 1em;
-    background-color: #ffbb33;
-    color: #333;
+.section-title h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--texto);
+}
+
+.section-title p {
+    color: var(--texto-suave);
+    font-style: italic;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+/* --- Tarjetas (Soft Aesthetic) --- */
+.card {
+    background: var(--blanco);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid #f0f0f0;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+}
+
+.card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    filter: sepia(10%) contrast(95%); /* Efecto film sutil */
+}
+
+.card-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.price {
+    color: var(--acento);
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+/* --- Botones --- */
+.btn {
+    background-color: var(--acento);
+    color: var(--blanco);
+    padding: 12px 30px;
     border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.3s;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background 0.3s;
+    display: inline-block;
 }
 
-button:hover {
-    background-color: #ffdd66;
+.btn:hover {
+    background-color: #a37d56;
 }
 
-/* Footer */
-footer {
-    margin-top: 30px;
-    font-size: 0.9em;
-    color: #eee;
+/* --- Footer --- */
+.footer {
+    background: var(--primario);
+    padding: 4rem 10%;
+    text-align: center;
+    border-top: 1px solid #eee;
+}
+
+.footer h3 {
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.footer p {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    margin-bottom: 0.5rem;
+}
+
+/* --- Media Queries --- */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
 }
